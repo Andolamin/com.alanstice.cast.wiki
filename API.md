@@ -1,0 +1,347 @@
+#### API Methods
+- (none)
+  - [startDiscovery](#startDiscovery)
+  - [listDevices](#listDevices)
+  - [playMedia](#playMedia)
+  - [openBrowser](#openBrowser)
+- media
+  - [media/getDuration](#media_getDuration)
+  - [media/getPosition](#media_getPosition)
+  - [media/seek](#media_seek)
+- playlist
+  - [playlist/next](#playlist_next)
+  - [playlist/previous](#playlist_previous)
+  - [playlist/jumpTo](#playlist_jumpTo)
+- controls
+  - [controls/play](#controls_play)
+  - [controls/pause](#controls_pause)
+  - [controls/stop](#controls_stop)
+  - [controls/fastForward](#controls_fastForward)
+  - [controls/rewind](#controls_rewind)
+- volume
+  - [volume/getVolume](#volume_getVolume)
+  - [volume/setVolume](#volume_setVolume)
+  - [volume/volumeUp](#volume_volumeUp)
+  - [volume/volumeDown](#volume_volumeDown)
+
+#### <a name="startDiscovery"></a>luna://com.alanstice.cast.service/startDiscovery
+Indicate the service should start discovery (if it has not already).
+##### Parameters:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+None             |          |         |
+##### Response:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+returnValue      | true     | Boolean | *returnValue* will be always be **true**
+##### Error Codes:
+None
+##### Examples:
+```
+  luna-send -n 1 -f luna://com.alanstice.cast.service/startDiscovery {}
+  {
+    "returnValue": true
+  }
+```
+
+#### <a name="listDevices"></a>luna://com.alanstice.cast.service/listDevices
+Indicate the service should start discovery (if it has not already).
+##### Parameters:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+subscribe        | false    | Boolean | *subscribe* should be **true** to subscribe for updates to discovered devices
+##### Response:
+Name             | Required | Type         | Description 
+---------------- | -------- | ------------ | ----------- 
+returnValue      | true     | Boolean      | *returnValue* will be **true** on success, **false** otherwise
+devices          | false    | Object Array | *devices* will contain an array of [Device](#Device) objects.
+##### Subscription Response:
+Name             | Required | Type         | Description 
+---------------- | -------- | ------------ | ----------- 
+returnValue      | true     | Boolean      | *returnValue* will be **true** on success, **false** otherwise
+subscribed       | false    | Boolean      | *subscribed* will be **true** if the subscription is successful, **false** otherwise
+devices          | false    | Device Array | *devices* will contain an array of [Device](#Device) objects.
+event            | false    | String       | *event* will be one of ["found", "lost"]
+device           | false    | Device       | *device* will be the modified device
+
+
+##### Error Codes:
+None
+##### Examples:
+```
+  luna-send -n 1 -f luna://com.alanstice.cast.service/listDevices {}
+  {
+    "returnValue": true,
+    "devices": []
+  }
+
+  luna-send -i -f luna://com.alanstice.cast.service/listDevices '{"subscribe": true}'
+  {
+    "returnValue": true,
+    "subscribed": true,
+    "devices": []
+  }
+  {
+    "event": "found",
+    "device": {
+      "id": "0",
+      "name": "LG webOS TV",
+      "type": "webOS"
+    },
+    "devices": [
+      {
+        "id": "0",
+        "name": "LG webOS TV",
+        "type": "webOS"
+      }
+    ]
+  }
+  {
+    "event": "lost",
+    "device": {
+      "id": "0",
+      "name": "LG webOS TV",
+      "type": "webOS"
+    },
+    "devices": []
+  }
+```
+#### <a name="playMedia"></a>luna://com.alanstice.cast.service/playMedia
+Cast media (audio, video, image) to a device
+##### Parameters:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Response:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Examples:
+```
+```
+#### <a name="openBrowser"></a>luna://com.alanstice.cast.service/openBrowser
+Open a URL in the device browser.
+##### Parameters:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Response:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Examples:
+```
+```
+#### <a name="media_getDuration"></a>luna://com.alanstice.cast.service/media/getDuration
+Get the media duration
+##### Parameters:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Response:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Examples:
+```
+```
+#### <a name="media_getPosition"></a>luna://com.alanstice.cast.service/media/getPosition
+Get (or subscribe to) the media position
+##### Parameters:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Response:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Subscription Response:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Examples:
+```
+```
+#### <a name="media_seek"></a>luna://com.alanstice.cast.service/media/seek
+Seek to the specified position
+##### Parameters:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Response:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Examples:
+```
+```
+#### <a name="playlist_next"></a>luna://com.alanstice.cast.service/playlist/next
+Skip to the next item in the playlist
+##### Parameters:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Response:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Examples:
+```
+```
+#### <a name="playlist_previous"></a>luna://com.alanstice.cast.service/playlist/previous
+Skip to the previous item in the playlist
+##### Parameters:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Response:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Examples:
+```
+```
+#### <a name="playlist_jumpTo"></a>luna://com.alanstice.cast.service/playlist/jumpTo
+Jump to a specific item in the playlist
+##### Parameters:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Response:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Examples:
+```
+```
+#### <a name="controls_play"></a>luna://com.alanstice.cast.service/controls/play
+Send the play command to the device. Behavior depends on device implementation.
+##### Parameters:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Response:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Examples:
+```
+```
+#### <a name="controls_pause"></a>luna://com.alanstice.cast.service/controls/pause
+Send the pause command to the device. Behavior depends on device implementation.
+##### Parameters:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Response:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Examples:
+```
+```
+#### <a name="controls_stop"></a>luna://com.alanstice.cast.service/controls/stop
+Send the stop command to the device. Behavior depends on device implementation.
+##### Parameters:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Response:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Examples:
+```
+```
+#### <a name="controls_fastForward"></a>luna://com.alanstice.cast.service/controls/fastForward
+Send the fast forward command to the device. Behavior depends on device implementation.
+##### Parameters:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Response:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Examples:
+```
+```
+#### <a name="controls_rewind"></a>luna://com.alanstice.cast.service/controls/rewind
+Send the rewind command to the device. Behavior depends on device implementation.
+##### Parameters:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Response:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Examples:
+```
+```
+#### <a name="volume_getVolume"></a>luna://com.alanstice.cast.service/volume/getVolume
+Get the volume from the device. May not work correctly on Chromecast.
+##### Parameters:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Response:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Subscription Response:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Examples:
+```
+```
+#### <a name="volume_setVolume"></a>luna://com.alanstice.cast.service/volume/setVolume
+Set the volume on the device. May not work correctly on Chromecast
+##### Parameters:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Response:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Examples:
+```
+```
+#### <a name="volume_volumeUp"></a>luna://com.alanstice.cast.service/volume/volumeUp
+Increase the device volume by one.
+##### Parameters:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Response:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Examples:
+```
+```
+#### <a name="volume_volumeDown"></a>luna://com.alanstice.cast.service/volume/volumeDown
+Decrease the device volume by one.
+##### Parameters:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Response:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+                 |          |         |
+##### Examples:
+```
+```
+## Objects
+##### <a name="Device"></a>Device
+An object representing a connectable device
+##### Properties
+Name     | Type         | Description
+-------- | ------------ | -----------
+id       | String       | Unique identifier, used to interact with the device
+name     | String       | User friendly name for representing the device in UI
+type     | String       | Device type. For know, should always be webOS
+
