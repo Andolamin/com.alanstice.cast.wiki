@@ -219,7 +219,7 @@ Seek to the specified position
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
 target           | true     | String  | Target [Device](#Device) ID to access
-position         | true     | Number  | Seek time, must be in the range [0,duration] in seconds
+position         | true     | Number  | Seek time in seconds, must be in the range [0,duration]
 ##### Response:
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
