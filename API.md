@@ -1,6 +1,5 @@
 #### API Methods
 - (none)
-  - [canCast](#canCast)
   - [listDevices](#listDevices)
   - [openBrowser](#openBrowser)
   - [playMedia](#playMedia)
@@ -26,27 +25,6 @@
   - [volume/volumeDown](#volume_volumeDown)
   - [volume/volumeUp](#volume_volumeUp)
 
-#### <a name="canCast"></a>luna://com.alanstice.cast.service/canCast
-Subscribe to be notified if the cast service has discovered targetable devices and is ready to cast. This subscription should drive cast button visibility.
-##### Parameters:
-Name             | Required | Type    | Description 
----------------- | -------- | ------- | ----------- 
-subscribe        | true     | Boolean | *subscribe* must be **true** to subscribe for status updates
-##### Response:
-Name             | Required | Type    | Description 
----------------- | -------- | ------- | ----------- 
-returnValue      | true     | Boolean | *returnValue* will be always be **false**, must subscribe
-errorCode        | true     | Number  | *errorCode* will contain the numeric error code
-errorText        | true     | String  | *errorText* will contain a description of the error
-##### Subscription Response:
-Name             | Required | Type    | Description 
----------------- | -------- | ------- | ----------- 
-returnValue      | true     | Boolean | *returnValue* will be **true** on success, **false** otherwise
-subscribed       | false    | Boolean | *subscribed* will be **true** if the subscription is successful, **false** 
-canCast          | true     | Boolean | *canCast* will be **true** if the service is ready for casting, **false** otherwise
-##### Examples:
-```
-```
 #### <a name="listDevices"></a>luna://com.alanstice.cast.service/listDevices
 Indicate the service should start discovery (if it has not already).
 ##### Parameters:
