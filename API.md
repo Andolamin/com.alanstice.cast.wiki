@@ -36,6 +36,8 @@ subscribe        | true     | Boolean | *subscribe* must be **true** to subscrib
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
 returnValue      | true     | Boolean | *returnValue* will be always be **false**, must subscribe
+errorCode        | true     | Number  | *errorCode* will contain the numeric error code
+errorText        | true     | String  | *errorText* will contain a description of the error
 ##### Subscription Response:
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
