@@ -169,18 +169,20 @@ Get the media duration
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
 target           | true     | String  | Target [Device](#Device) ID to access
-subscribe        | false    | Boolean | **true** to subscribe for duration updates. Will be internally abstracted as a position poll interval if target platform doesn't support subscribing.
+subscribe        | false    | Boolean | **true** to subscribe for duration updates, **false** for single poll. Will be internally abstracted as a poll interval if target platform doesn't support subscribing.
 ##### Response:
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
 returnValue      | true     | Boolean | *returnValue* will be **true** on success, **false** otherwise
 errorCode        | false    | Number  | If an error occurs, *errorCode* will contain numeric error code
 errorText        | false    | String  | If an error occurs, *errorText* will contain a description of the error
+duration         | false    | Number  | Media duration in seconds
 ##### Subscription Response:
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
 returnValue      | true     | Boolean | *returnValue* will be **true** on success, **false** otherwise.
 subscribed       | false    | Boolean | *subscribed*, returned on first response, will be **true** if successfully subscribed, **false** otherwise
+duration         | true     | Number  | Media duration in seconds
 ##### Examples:
 ```
 ```
@@ -190,18 +192,20 @@ Get (or subscribe to) the media position
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
 target           | true     | String  | Target [Device](#Device) ID to access
-subscribe        | false    | Boolean | **true** to subscribe for position updates. Will be internally abstracted as a position poll interval if target platform doesn't support subscribing.
+subscribe        | false    | Boolean | **true** to subscribe for position updates, **false** for single poll. Will be internally abstracted as a poll interval if target platform doesn't support subscribing.
 ##### Response:
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
 returnValue      | true     | Boolean | *returnValue* will be **true** on success, **false** otherwise
 errorCode        | false    | Number  | If an error occurs, *errorCode* will contain numeric error code
 errorText        | false    | String  | If an error occurs, *errorText* will contain a description of the error
+position         | false    | Number  | Current media position in seconds
 ##### Subscription Response:
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
 returnValue      | true     | Boolean | *returnValue* will be **true** on success, **false** otherwise.
 subscribed       | false    | Boolean | *subscribed*, returned on first response, will be **true** if successfully subscribed, **false** otherwise
+position         | true     | Number  | Current media position in seconds
 ##### Examples:
 ```
 ```
@@ -211,20 +215,22 @@ Get (or subscribe to) the media status
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
 target           | true     | String  | Target [Device](#Device) ID to access
-subscribe        |          |         |
+subscribe        | false    | Boolean | **true** to subscribe for status updates, **false** for single poll. Will be internally abstracted as a poll interval if target platform doesn't support subscribing.
 ##### Response:
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
 returnValue      | true     | Boolean | *returnValue* will be **true** on success, **false** otherwise
 errorCode        | false    | Number  | If an error occurs, *errorCode* will contain numeric error code
 errorText        | false    | String  | If an error occurs, *errorText* will contain a description of the error
-playState        | true     | String  | The media play state ("playing", "paused", etc)
-playingMedia     | true     | String  | The URI (or file path) of the playing media
+playState        | false    | String  | The media play state ("playing", "paused", etc)
+playingMedia     | false    | String  | The URI (or file path) of the playing media
 ##### Subscription Response:
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
 returnValue      | true     | Boolean | *returnValue* will be **true** on success, **false** otherwise.
 subscribed       | false    | Boolean | *subscribed*, returned on first response, will be **true** if successfully subscribed, **false** otherwise
+playState        | true     | String  | The media play state ("playing", "paused", etc)
+playingMedia     | true     | String  | The URI (or file path) of the playing media
 ##### Examples:
 ```
 ```
@@ -234,7 +240,7 @@ Seek to the specified position
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
 target           | true     | String  | Target [Device](#Device) ID to access
-position         |          |         |
+position         | true     | Number  | Seek time, must be in the range [0,duration]
 ##### Response:
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
@@ -250,7 +256,7 @@ Jump to a specific item in the playlist
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
 target           | true     | String  | Target [Device](#Device) ID to access
-index            |          |         |
+index            | true     | Number  | Playlist index to seek to
 ##### Response:
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
@@ -371,18 +377,20 @@ Get the volume from the device. May not work correctly on Chromecast.
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
 target           | true     | String  | Target [Device](#Device) ID to access
-subscribe        |          |         |
+subscribe        | false    | Boolean |  **true** to subscribe for volume updates, **false** for single poll. Will be internally abstracted as a poll interval if target platform doesn't support subscribing.
 ##### Response:
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
 returnValue      | true     | Boolean | *returnValue* will be **true** on success, **false** otherwise
 errorCode        | false    | Number  | If an error occurs, *errorCode* will contain numeric error code
 errorText        | false    | String  | If an error occurs, *errorText* will contain a description of the error
+volume           | false    | Number  | If not error occurs, volume will be returned in range [0,100]
 ##### Subscription Response:
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
 returnValue      | true     | Boolean | *returnValue* will be **true** on success, **false** otherwise.
 subscribed       | false    | Boolean | *subscribed*, returned on first response, will be **true** if successfully subscribed, **false** otherwise
+volume           | true     | Number  | The device volume, in range [0,100].
 ##### Examples:
 ```
 ```
@@ -392,7 +400,7 @@ Set the volume on the device. May not work correctly on Chromecast
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
 target           | true     | String  | Target [Device](#Device) ID to access
-volume           |          |         |
+volume           | true     | Number  | New volume value, [0,100]
 ##### Response:
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
