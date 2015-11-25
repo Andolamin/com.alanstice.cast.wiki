@@ -169,23 +169,7 @@ Get the media duration
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
 target           | true     | String  | Target [Device](#Device) ID to access
-subscribe        |          |         |
-##### Response:
-Name             | Required | Type    | Description 
----------------- | -------- | ------- | ----------- 
-returnValue      | true     | Boolean | *returnValue* will be **true** on success, **false** otherwise
-errorCode        | false    | Number  | If an error occurs, *errorCode* will contain numeric error code
-errorText        | false    | String  | If an error occurs, *errorText* will contain a description of the error
-##### Examples:
-```
-```
-#### <a name="media_getPosition"></a>luna://com.alanstice.cast.service/media/getPosition
-Get (or subscribe to) the media position
-##### Parameters:
-Name             | Required | Type    | Description 
----------------- | -------- | ------- | ----------- 
-target           | true     | String  | Target [Device](#Device) ID to access
-subscribe        |          |         |
+subscribe        | false    | Boolean | **true** to subscribe for duration updates. Will be internally abstracted as a position poll interval if target platform doesn't support subscribing.
 ##### Response:
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
@@ -195,7 +179,29 @@ errorText        | false    | String  | If an error occurs, *errorText* will con
 ##### Subscription Response:
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
-                 |          |         |
+returnValue      | true     | Boolean | *returnValue* will be **true** on success, **false** otherwise.
+subscribed       | false    | Boolean | *subscribed*, returned on first response, will be **true** if successfully subscribed, **false** otherwise
+##### Examples:
+```
+```
+#### <a name="media_getPosition"></a>luna://com.alanstice.cast.service/media/getPosition
+Get (or subscribe to) the media position
+##### Parameters:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+target           | true     | String  | Target [Device](#Device) ID to access
+subscribe        | false    | Boolean | **true** to subscribe for position updates. Will be internally abstracted as a position poll interval if target platform doesn't support subscribing.
+##### Response:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+returnValue      | true     | Boolean | *returnValue* will be **true** on success, **false** otherwise
+errorCode        | false    | Number  | If an error occurs, *errorCode* will contain numeric error code
+errorText        | false    | String  | If an error occurs, *errorText* will contain a description of the error
+##### Subscription Response:
+Name             | Required | Type    | Description 
+---------------- | -------- | ------- | ----------- 
+returnValue      | true     | Boolean | *returnValue* will be **true** on success, **false** otherwise.
+subscribed       | false    | Boolean | *subscribed*, returned on first response, will be **true** if successfully subscribed, **false** otherwise
 ##### Examples:
 ```
 ```
@@ -212,12 +218,13 @@ Name             | Required | Type    | Description
 returnValue      | true     | Boolean | *returnValue* will be **true** on success, **false** otherwise
 errorCode        | false    | Number  | If an error occurs, *errorCode* will contain numeric error code
 errorText        | false    | String  | If an error occurs, *errorText* will contain a description of the error
-playState        |          |         |
-playingMedia     |          |         |
+playState        | true     | String  | The media play state ("playing", "paused", etc)
+playingMedia     | true     | String  | The URI (or file path) of the playing media
 ##### Subscription Response:
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
-                 |          |         |
+returnValue      | true     | Boolean | *returnValue* will be **true** on success, **false** otherwise.
+subscribed       | false    | Boolean | *subscribed*, returned on first response, will be **true** if successfully subscribed, **false** otherwise
 ##### Examples:
 ```
 ```
@@ -374,7 +381,8 @@ errorText        | false    | String  | If an error occurs, *errorText* will con
 ##### Subscription Response:
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
-                 |          |         |
+returnValue      | true     | Boolean | *returnValue* will be **true** on success, **false** otherwise.
+subscribed       | false    | Boolean | *subscribed*, returned on first response, will be **true** if successfully subscribed, **false** otherwise
 ##### Examples:
 ```
 ```
