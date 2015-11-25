@@ -108,7 +108,6 @@ Name             | Required | Type                    | Description
 ---------------- | -------- | ----------------------- | ----------- 
 target           | true     | String                  | Cast target: must match a found [Device](#Device) ID
 media            | true     | Object OR Object array  | Must be a [Media](#Media) object, or array of [Media](#Media) objects
-local            | false    | Boolean                 | Flag for if the cast content is stored locally. Default: **false**
 title            | false    | String                  | Title to display with media
 description      | false    | String                  | Description to display with media
 subscribe        | false    | Boolean                 | Subscribe for cast status updates. May not be available on all platforms.
