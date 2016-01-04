@@ -108,8 +108,6 @@ Name             | Required | Type                    | Description
 ---------------- | -------- | ----------------------- | ----------- 
 target           | true     | String                  | Cast target: must match a found [Device](#Device) ID
 media            | true     | Object OR Object array  | Must be a [Media](#Media) object, or array of [Media](#Media) objects
-title            | false    | String                  | Title to display with media
-description      | false    | String                  | Description to display with media
 subscribe        | false    | Boolean                 | Subscribe for cast status updates. May not be available on all platforms.
 ##### Response:
 Name             | Required | Type    | Description 
@@ -431,8 +429,11 @@ type     | String       | Device type. For know, should always be webOS
 ##### <a name="Media"></a>Media
 An object representing cast target media
 ##### Properties
-Name     | Type         | Description
--------- | ------------ | -----------
-path     | String       | URI pointing to the media or, if local flag is true, filesystem path to the media
-mimeType | String       | The media's mimeType
-local    | Boolean      | **true** if the media is stored locally, **false** if it's hosted
+Name        | Type         | Description
+----------- | ------------ | -----------
+path        | String       | URI pointing to the media or, if local flag is true, filesystem path to the media
+mimeType    | String       | The media's mimeType
+local       | Boolean      | **true** if the media is stored locally, **false** if it's hosted
+title       | String       | Title to display with media
+subTitle    | String       | Secondary title to display with media
+description | String       | Description to display with media
