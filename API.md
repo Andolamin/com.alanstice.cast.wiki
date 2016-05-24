@@ -435,5 +435,5 @@ path        | String       | URI pointing to the media or, if local flag is true
 mimeType    | String       | The media's mimeType
 local       | Boolean      | **true** if the media is stored locally, **false** if it's hosted
 title       | String       | Title to display with media
-subTitle    | String       | Secondary title to display with media
 description | String       | Description to display with media
+poster      | String       | URI pointing to a poster image. Will be displayed while video is loading or as album art for audio.
