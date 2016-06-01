@@ -1,7 +1,6 @@
 #### API Methods
 - (none)
   - [listDevices](#listDevices)
-  - [openBrowser](#openBrowser)
   - [playMedia](#playMedia)
   - [startDiscovery](#startDiscovery)
 - media
@@ -84,22 +83,6 @@ None
     },
     "devices": []
   }
-```
-#### <a name="openBrowser"></a>luna://com.alanstice.cast.service/openBrowser
-Open a URL in the device browser.
-##### Parameters:
-Name             | Required | Type    | Description 
----------------- | -------- | ------- | ----------- 
-target           | true     | String  | Target [Device](#Device) ID to access
-uri              | true     | String  | The target URI for browser navigation
-##### Response:
-Name             | Required | Type    | Description 
----------------- | -------- | ------- | ----------- 
-returnValue      | true     | Boolean | *returnValue* will be **true** on success, **false** otherwise
-errorCode        | false    | Number  | If an error occurs, *errorCode* will contain numeric error code
-errorText        | false    | String  | If an error occurs, *errorText* will contain a description of the error
-##### Examples:
-```
 ```
 #### <a name="playMedia"></a>luna://com.alanstice.cast.service/playMedia
 Cast media (audio, video, image) to a device
