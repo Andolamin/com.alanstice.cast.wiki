@@ -2,7 +2,6 @@
 - (none)
   - [listDevices](#listDevices)
   - [playMedia](#playMedia)
-  - [startDiscovery](#startDiscovery)
 - media
   - [media/getDuration](#media_getDuration)
   - [media/getPosition](#media_getPosition)
@@ -29,12 +28,11 @@ Indicate the service should start discovery (if it has not already).
 ##### Parameters:
 Name             | Required | Type    | Description 
 ---------------- | -------- | ------- | ----------- 
-subscribe        | false    | Boolean | *subscribe* should be **true** to subscribe for updates to discovered devices
+subscribe        | true     | Boolean | *subscribe* should be **true** - service will only discover devices while an application is subscribed to device list.
 ##### Response:
 Name             | Required | Type         | Description 
 ---------------- | -------- | ------------ | ----------- 
-returnValue      | true     | Boolean      | *returnValue* will be **true** on success, **false** otherwise
-devices          | false    | Object Array | *devices* will contain an array of [Device](#Device) objects.
+returnValue      | true     | Boolean      | *returnValue* will be **false** for requests. Applications must subscribe to receive device list
 ##### Subscription Response:
 Name             | Required | Type         | Description 
 ---------------- | -------- | ------------ | ----------- 
@@ -105,23 +103,6 @@ returnValue      | true     | Boolean | *returnValue* will be **true** on succes
 subscribed       | false    | Boolean | *subscribed*, returned on first response, will be **true** if successfully subscribed, **false** otherwise
 ##### Examples:
 ```
-```
-#### <a name="startDiscovery"></a>luna://com.alanstice.cast.service/startDiscovery
-Indicate the service should start discovery (if it has not already).
-##### Parameters:
-None
-##### Response:
-Name             | Required | Type    | Description 
----------------- | -------- | ------- | ----------- 
-returnValue      | true     | Boolean | *returnValue* will be always be **true**
-##### Error Codes:
-None
-##### Examples:
-```
-  luna-send -n 1 -f luna://com.alanstice.cast.service/startDiscovery {}
-  {
-    "returnValue": true
-  }
 ```
 #### <a name="media_getDuration"></a>luna://com.alanstice.cast.service/media/getDuration
 Get the media duration
