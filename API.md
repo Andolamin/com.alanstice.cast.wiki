@@ -1,27 +1,27 @@
 #### API Methods
-- (none)
+- misc
   - [listDevices](#listDevices)
   - [playMedia](#playMedia)
 - media
-  - [media/getDuration](#media_getDuration)
-  - [media/getPosition](#media_getPosition)
-  - [media/getStatus](#media_getStatus)
-  - [media/seek](#media_seek)
+  - [getDuration](#media_getDuration)
+  - [getPosition](#media_getPosition)
+  - [getStatus](#media_getStatus)
+  - [seek](#media_seek)
 - playlist
-  - [playlist/jumpTo](#playlist_jumpTo)
-  - [playlist/next](#playlist_next)
-  - [playlist/previous](#playlist_previous)
+  - [jumpTo](#playlist_jumpTo)
+  - [next](#playlist_next)
+  - [previous](#playlist_previous)
 - controls
-  - [controls/fastForward](#controls_fastForward)
-  - [controls/pause](#controls_pause)
-  - [controls/play](#controls_play)
-  - [controls/rewind](#controls_rewind)
-  - [controls/stop](#controls_stop)
+  - [fastForward](#controls_fastForward)
+  - [pause](#controls_pause)
+  - [play](#controls_play)
+  - [rewind](#controls_rewind)
+  - [stop](#controls_stop)
 - volume
-  - [volume/getVolume](#volume_getVolume)
-  - [volume/setVolume](#volume_setVolume)
-  - [volume/volumeDown](#volume_volumeDown)
-  - [volume/volumeUp](#volume_volumeUp)
+  - [getVolume](#volume_getVolume)
+  - [setVolume](#volume_setVolume)
+  - [volumeDown](#volume_volumeDown)
+  - [volumeUp](#volume_volumeUp)
 
 #### <a name="listDevices"></a>luna://com.alanstice.cast.service/listDevices
 Indicate the service should start discovery (if it has not already).
@@ -104,7 +104,7 @@ subscribed       | false    | Boolean | *subscribed*, returned on first response
 ##### Examples:
 ```
 ```
-#### <a name="media_getDuration"></a>luna://com.alanstice.cast.service/media/getDuration
+#### <a name="media_getDuration"></a>luna://com.alanstice.cast.service/getDuration
 Get the media duration
 ##### Parameters:
 Name             | Required | Type    | Description 
@@ -127,7 +127,7 @@ duration         | true     | Number  | Media duration in seconds
 ##### Examples:
 ```
 ```
-#### <a name="media_getPosition"></a>luna://com.alanstice.cast.service/media/getPosition
+#### <a name="media_getPosition"></a>luna://com.alanstice.cast.service/getPosition
 Get (or subscribe to) the media position
 ##### Parameters:
 Name             | Required | Type    | Description 
@@ -150,7 +150,7 @@ position         | true     | Number  | Current media position in seconds
 ##### Examples:
 ```
 ```
-#### <a name="media_getStatus"></a>luna://com.alanstice.cast.service/media/getStatus
+#### <a name="media_getStatus"></a>luna://com.alanstice.cast.service/getStatus
 Get (or subscribe to) the media status
 ##### Parameters:
 Name             | Required | Type    | Description 
@@ -175,7 +175,7 @@ playingMedia     | true     | String  | The URI (or file path) of the playing me
 ##### Examples:
 ```
 ```
-#### <a name="media_seek"></a>luna://com.alanstice.cast.service/media/seek
+#### <a name="media_seek"></a>luna://com.alanstice.cast.service/seek
 Seek to the specified position
 ##### Parameters:
 Name             | Required | Type    | Description 
@@ -191,7 +191,7 @@ errorText        | false    | String  | If an error occurs, *errorText* will con
 #### Examples:
 ```
 ```
-#### <a name="playlist_jumpTo"></a>luna://com.alanstice.cast.service/playlist/jumpTo
+#### <a name="playlist_jumpTo"></a>luna://com.alanstice.cast.service/jumpTo
 Jump to a specific item in the playlist
 ##### Parameters:
 Name             | Required | Type    | Description 
@@ -207,7 +207,7 @@ errorText        | false    | String  | If an error occurs, *errorText* will con
 ##### Examples:
 ```
 ```
-#### <a name="playlist_next"></a>luna://com.alanstice.cast.service/playlist/next
+#### <a name="playlist_next"></a>luna://com.alanstice.cast.service/next
 Skip to the next item in the playlist
 ##### Parameters:
 Name             | Required | Type    | Description 
@@ -222,7 +222,7 @@ errorText        | false    | String  | If an error occurs, *errorText* will con
 ##### Examples:
 ```
 ```
-#### <a name="playlist_previous"></a>luna://com.alanstice.cast.service/playlist/previous
+#### <a name="playlist_previous"></a>luna://com.alanstice.cast.service/previous
 Skip to the previous item in the playlist
 ##### Parameters:
 Name             | Required | Type    | Description 
@@ -237,7 +237,7 @@ errorText        | false    | String  | If an error occurs, *errorText* will con
 ##### Examples:
 ```
 ```
-#### <a name="controls_fastForward"></a>luna://com.alanstice.cast.service/controls/fastForward
+#### <a name="controls_fastForward"></a>luna://com.alanstice.cast.service/fastForward
 Send the fast forward command to the device. Behavior depends on device implementation.
 ##### Parameters:
 Name             | Required | Type    | Description 
@@ -252,7 +252,7 @@ errorText        | false    | String  | If an error occurs, *errorText* will con
 ##### Examples:
 ```
 ```
-#### <a name="controls_pause"></a>luna://com.alanstice.cast.service/controls/pause
+#### <a name="controls_pause"></a>luna://com.alanstice.cast.service/pause
 Send the pause command to the device. Behavior depends on device implementation.
 ##### Parameters:
 Name             | Required | Type    | Description 
@@ -267,7 +267,7 @@ errorText        | false    | String  | If an error occurs, *errorText* will con
 ##### Examples:
 ```
 ```
-#### <a name="controls_play"></a>luna://com.alanstice.cast.service/controls/play
+#### <a name="controls_play"></a>luna://com.alanstice.cast.service/play
 Send the play command to the device. Behavior depends on device implementation.
 ##### Parameters:
 Name             | Required | Type    | Description 
@@ -282,7 +282,7 @@ errorText        | false    | String  | If an error occurs, *errorText* will con
 ##### Examples:
 ```
 ```
-#### <a name="controls_rewind"></a>luna://com.alanstice.cast.service/controls/rewind
+#### <a name="controls_rewind"></a>luna://com.alanstice.cast.service/rewind
 Send the rewind command to the device. Behavior depends on device implementation.
 ##### Parameters:
 Name             | Required | Type    | Description 
@@ -297,7 +297,7 @@ errorText        | false    | String  | If an error occurs, *errorText* will con
 ##### Examples:
 ```
 ```
-#### <a name="controls_stop"></a>luna://com.alanstice.cast.service/controls/stop
+#### <a name="controls_stop"></a>luna://com.alanstice.cast.service/stop
 Send the stop command to the device. Behavior depends on device implementation.
 ##### Parameters:
 Name             | Required | Type    | Description 
@@ -312,7 +312,7 @@ errorText        | false    | String  | If an error occurs, *errorText* will con
 ##### Examples:
 ```
 ```
-#### <a name="volume_getVolume"></a>luna://com.alanstice.cast.service/volume/getVolume
+#### <a name="volume_getVolume"></a>luna://com.alanstice.cast.service/getVolume
 Get the volume from the device. May not work correctly on Chromecast.
 ##### Parameters:
 Name             | Required | Type    | Description 
@@ -335,7 +335,7 @@ volume           | true     | Number  | The device volume, in range [0,100].
 ##### Examples:
 ```
 ```
-#### <a name="volume_setVolume"></a>luna://com.alanstice.cast.service/volume/setVolume
+#### <a name="volume_setVolume"></a>luna://com.alanstice.cast.service/setVolume
 Set the volume on the device. May not work correctly on Chromecast
 ##### Parameters:
 Name             | Required | Type    | Description 
@@ -351,7 +351,7 @@ errorText        | false    | String  | If an error occurs, *errorText* will con
 ##### Examples:
 ```
 ```
-#### <a name="volume_volumeDown"></a>luna://com.alanstice.cast.service/volume/volumeDown
+#### <a name="volume_volumeDown"></a>luna://com.alanstice.cast.service/volumeDown
 Decrease the device volume by one.
 ##### Parameters:
 Name             | Required | Type    | Description 
@@ -366,7 +366,7 @@ errorText        | false    | String  | If an error occurs, *errorText* will con
 ##### Examples:
 ```
 ```
-#### <a name="volume_volumeUp"></a>luna://com.alanstice.cast.service/volume/volumeUp
+#### <a name="volume_volumeUp"></a>luna://com.alanstice.cast.service/volumeUp
 Increase the device volume by one.
 ##### Parameters:
 Name             | Required | Type    | Description 
