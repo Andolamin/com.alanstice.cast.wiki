@@ -389,7 +389,7 @@ Name     | Type         | Description
 -------- | ------------ | -----------
 id       | String       | Unique identifier, used to interact with the device
 name     | String       | User friendly name for representing the device in UI
-type     | String       | Device type. For know, should always be webOS
+type     | String       | Device type. (e.g. webOS, Chromecast or Chromecast Audio)
 ##### <a name="Media"></a>Media
 An object representing cast target media
 ##### Properties
