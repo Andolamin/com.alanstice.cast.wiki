@@ -47,8 +47,9 @@ None
 ```
   luna-send -n 1 -f luna://com.alanstice.cast.service/listDevices {}
   {
-    "returnValue": true,
-    "devices": []
+    "returnValue": false,
+    "errorCode": 405,
+    "errorText": "Request not allowed, please subscribe"
   }
 
   luna-send -i -f luna://com.alanstice.cast.service/listDevices '{"subscribe": true}'
