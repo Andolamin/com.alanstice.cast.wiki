@@ -1,20 +1,19 @@
 #### API Methods
 - misc
   - [listDevices](#listDevices)
-  - [playMedia](#playMedia)
 - media
+  - [playMedia](#media_playMedia)
   - [getDuration](#media_getDuration)
   - [getPosition](#media_getPosition)
   - [getStatus](#media_getStatus)
   - [seek](#media_seek)
-- playlist
-  - [jumpTo](#playlist_jumpTo)
-  - [next](#playlist_next)
-  - [previous](#playlist_previous)
 - controls
   - [fastForward](#controls_fastForward)
+  - [jumpTo](#controls_jumpTo)
+  - [next](#controls_next)
   - [pause](#controls_pause)
   - [play](#controls_play)
+  - [previous](#controls_previous)
   - [rewind](#controls_rewind)
   - [stop](#controls_stop)
 - volume
