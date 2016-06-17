@@ -6,7 +6,6 @@
   - [getDuration](#media_getDuration)
   - [getPosition](#media_getPosition)
   - [getStatus](#media_getStatus)
-  - [seek](#media_seek)
 - controls
   - [fastForward](#controls_fastForward)
   - [jumpTo](#controls_jumpTo)
@@ -15,6 +14,7 @@
   - [play](#controls_play)
   - [previous](#controls_previous)
   - [rewind](#controls_rewind)
+  - [seek](#controls_seek)
   - [stop](#controls_stop)
 - volume
   - [getVolume](#volume_getVolume)
