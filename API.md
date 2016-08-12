@@ -82,7 +82,7 @@ None
     "devices": []
   }
 ```
-#### <a name="playMedia"></a>luna://com.alanstice.cast.service/playMedia
+#### <a name="media_playMedia"></a>luna://com.alanstice.cast.service/playMedia
 Cast media (audio, video, image) to a device
 ##### Parameters:
 Name             | Required | Type                    | Description 
